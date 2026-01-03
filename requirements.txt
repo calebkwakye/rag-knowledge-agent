@@ -1,0 +1,14 @@
+# Core dependencies
+openai>=1.0.0
+python-dotenv>=1.0.0
+
+# RAG dependencies
+chromadb>=0.4.0              # Vector database (stores embeddings)
+langchain>=0.1.0             # Framework for building LLM apps
+langchain-openai>=0.0.5      # OpenAI integration for LangChain
+langchain-community>=0.0.10  # Community integrations
+langchain-text-splitters>=0.0.1  # Text splitting utilities
+
+# Document loaders
+pypdf>=3.0.0                 # Load PDF files
+

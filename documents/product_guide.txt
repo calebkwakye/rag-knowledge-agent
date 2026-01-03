@@ -1,0 +1,126 @@
+TechStyle Product Guide
+=======================
+
+WIRELESS HEADPHONES PRO
+-----------------------
+Price: $199.99
+
+Features:
+- Active Noise Cancellation (ANC) with 3 levels
+- 30-hour battery life (20 hours with ANC on)
+- Bluetooth 5.2 with multipoint connection (2 devices)
+- Premium memory foam ear cushions
+- Foldable design with carrying case included
+
+Specifications:
+- Driver size: 40mm
+- Frequency response: 20Hz - 20kHz
+- Weight: 250g
+- Charging: USB-C, 10 minutes = 3 hours playback
+
+Troubleshooting:
+Q: Headphones won't connect to my device
+A: Hold the power button for 5 seconds to enter pairing mode. The LED will flash blue.
+
+Q: Audio is cutting out
+A: Ensure you're within 30 feet of your device. Walls and interference can reduce range.
+
+Q: ANC isn't working well
+A: Make sure ear cups are properly sealed against your ears. The ANC microphones need a good seal.
+
+SMARTWATCH ULTRA
+----------------
+Price: $299.99
+
+Features:
+- Always-on AMOLED display (1.4 inch)
+- Heart rate monitoring with ECG
+- Blood oxygen (SpO2) tracking
+- GPS + GLONASS for accurate tracking
+- Water resistant to 50 meters
+- 7-day battery life (3 days with always-on display)
+
+Specifications:
+- Display: 454 x 454 pixels
+- Storage: 32GB for music
+- Sensors: Accelerometer, gyroscope, barometer, compass
+- Compatibility: iOS 14+ and Android 10+
+
+Setup Instructions:
+1. Download the TechStyle app from App Store or Google Play
+2. Create an account or sign in
+3. Press and hold the side button to turn on the watch
+4. Follow the in-app pairing instructions
+5. Allow permissions for health data and notifications
+
+RUNNING SHOES PRO
+-----------------
+Price: $129.99
+
+Features:
+- Responsive foam midsole for energy return
+- Breathable mesh upper
+- Reinforced heel counter for stability
+- Reflective accents for visibility
+- 8mm heel-to-toe drop
+
+Size Guide:
+- Runs true to size for most customers
+- Wide feet: Consider going up half a size
+- Narrow feet: Consider going down half a size
+
+Care Instructions:
+- Remove insoles and laces before cleaning
+- Hand wash with mild soap and cold water
+- Air dry away from direct heat
+- Do not machine wash or dry
+
+BLUETOOTH SPEAKER MAX
+---------------------
+Price: $79.99
+
+Features:
+- 360-degree sound
+- 20-hour battery life
+- IPX7 waterproof (can be submerged in 1m of water for 30 min)
+- Built-in microphone for calls
+- Stereo pairing (connect two speakers)
+
+Specifications:
+- Output: 20W
+- Drivers: Dual 45mm full-range
+- Bluetooth range: 100 feet (line of sight)
+- Weight: 540g
+- Dimensions: 7.1 x 2.9 x 2.9 inches
+
+Pairing Two Speakers:
+1. Turn on both speakers
+2. On one speaker, press the "Party" button
+3. The second speaker will automatically connect
+4. You now have stereo left/right audio
+
+LAPTOP STAND ERGONOMIC
+----------------------
+Price: $49.99
+
+Features:
+- Adjustable height (6 positions)
+- Aluminum construction
+- Supports laptops up to 17 inches
+- Cable management channel
+- Non-slip silicone pads
+- Foldable for travel
+
+Recommended Setup:
+- Position your screen at eye level
+- Keep the top of the screen at or slightly below eye level
+- Maintain 20-26 inches between eyes and screen
+- Use an external keyboard and mouse for best ergonomics
+
+Compatibility:
+- MacBook Air/Pro (all sizes)
+- Dell XPS (all sizes)
+- HP Spectre, Envy, Pavilion
+- Lenovo ThinkPad, IdeaPad
+- Any laptop 10-17 inches
+

@@ -1,0 +1,15 @@
+# Environment
+.env
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Vector store (can be rebuilt)
+vectorstore/
+chroma/
+
+# IDE
+.idea/
+.vscode/
+
