@@ -1,71 +1,89 @@
-# 🧠 RAG Knowledge Agent
+# 🧠 Codebase Q&A Agent
 
-A Retrieval Augmented Generation (RAG) agent that answers questions using your own documents. Built with OpenAI, LangChain, and ChromaDB.
+An intelligent RAG agent that answers questions about any codebase. Built with OpenAI, LangChain, and ChromaDB.
 
-**This project demonstrates how production AI agents use RAG to provide accurate, grounded answers from enterprise knowledge bases.**
+**Unlike generic RAG demos, this project:**
+- Parses code semantically (by function/class, not arbitrary chunks)
+- Understands code structure and relationships
+- Includes an evaluation framework to measure quality
+- Can load any GitHub repository
 
-## What is RAG?
+## Live Demo
 
-RAG (Retrieval Augmented Generation) is a technique that:
-1. **Retrieves** relevant documents based on a question
-2. **Augments** the LLM prompt with those documents
-3. **Generates** an answer grounded in real data
+```bash
+# Analyze a GitHub repo
+python main.py --repo https://github.com/openai/openai-python
 
-This prevents hallucination and allows AI agents to answer questions about private/proprietary data.
-
-```
-User Question
-      │
-      ▼
-┌─────────────────┐
-│  Vector Search  │  ← Find relevant documents
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ Retrieved Docs  │  ← "Context" for the LLM
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│    LLM + Docs   │  ← Answer based on context
-└────────┬────────┘
-         │
-         ▼
-   Grounded Answer
+# Ask questions
+👤 You: How does authentication work?
+🤖 Agent: Authentication is handled in `openai/_client.py`. The `OpenAI` class 
+   accepts an `api_key` parameter which is stored and used for all API requests...
 ```
 
 ## Features
 
-- **Document Loading**: Supports TXT, PDF, and Markdown files
-- **Semantic Search**: Find relevant content by meaning, not just keywords
-- **Multi-turn Conversations**: Maintains context across messages
-- **Source Attribution**: See which documents were used to answer
-- **Persistent Storage**: Vector database saved to disk
+### 🔍 Intelligent Code Parsing
+- **Python**: AST-based parsing into functions, classes, imports
+- **JS/TS/Go**: Regex-based pattern matching for code blocks
+- Preserves function names, docstrings, and line numbers
 
-## Tech Stack
+### 📊 Evaluation Framework
+- **Retrieval Precision**: Are the right code chunks retrieved?
+- **Answer Faithfulness**: Is the answer grounded in the code?
+- **Response Latency**: How fast is the system?
+- Uses LLM-as-judge for qualitative metrics
 
-| Component | Technology |
-|-----------|------------|
-| Embeddings | OpenAI `text-embedding-ada-002` |
-| Vector DB | ChromaDB |
-| LLM | OpenAI `gpt-4o-mini` |
-| Framework | LangChain |
-| Language | Python 3.11+ |
+### 🧠 Semantic Search
+- Vector embeddings that understand code meaning
+- Find relevant code by intent, not just keywords
+- Multi-turn conversations with context
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────┐
+│              Codebase Q&A Agent                     │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│  1. Load Repository                                  │
+│     └── Git clone or local path                     │
+│                                                      │
+│  2. Parse Code Semantically                         │
+│     └── AST for Python, regex for others            │
+│     └── Extract functions, classes, docstrings     │
+│                                                      │
+│  3. Create Embeddings                               │
+│     └── OpenAI text-embedding-ada-002               │
+│     └── Store in ChromaDB                           │
+│                                                      │
+│  4. User Query                                       │
+│     └── Embed query → vector search                 │
+│     └── Retrieve top-k relevant chunks             │
+│                                                      │
+│  5. Generate Answer                                 │
+│     └── Pass code context to LLM                   │
+│     └── Generate grounded answer with references   │
+│                                                      │
+│  6. Evaluate (Optional)                             │
+│     └── Measure relevance, faithfulness, latency   │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+```
 
 ## Project Structure
 
 ```
 rag-knowledge-agent/
-├── agent.py           # RAG agent implementation
-├── document_loader.py # Document processing & embeddings
-├── main.py            # CLI interface
-├── documents/         # Your knowledge base documents
-│   ├── company_policies.txt
-│   └── product_guide.txt
-├── vectorstore/       # Persisted embeddings (auto-generated)
-├── requirements.txt   # Python dependencies
-└── README.md
+├── code_agent.py       # Main RAG agent for code Q&A
+├── code_loader.py      # Code parsing and vectorstore
+├── evaluator.py        # Evaluation framework
+├── main.py             # CLI interface
+├── agent.py            # (Legacy) Document-based agent
+├── document_loader.py  # (Legacy) Document loader
+├── documents/          # Sample documents
+├── repos/              # Cloned repositories
+├── code_vectorstore/   # Persisted code embeddings
+└── requirements.txt    # Dependencies
 ```
 
 ## Quick Start
@@ -86,114 +104,165 @@ pip install -r requirements.txt
 echo "OPENAI_API_KEY=your-key-here" > .env
 ```
 
-### 3. Add your documents
-
-Put your documents (PDF, TXT, MD) in the `documents/` folder.
-
-### 4. Run the agent
+### 3. Run the agent
 
 ```bash
-python main.py
+# Analyze a GitHub repository
+python main.py --repo https://github.com/user/repo
+
+# Or analyze a local codebase
+python main.py --local /path/to/your/code
+
+# Run evaluation
+python main.py --eval
 ```
 
 ## Example Usage
 
 ```
-🧠 RAG Knowledge Agent
+🧠 Codebase Q&A Agent
 
-👤 You: What is your refund policy?
+📂 Loading codebase...
+✅ Loaded 12 files → 45 code chunks
 
-🔍 Searching knowledge base...
+👤 You: How does error handling work in this project?
 
-🤖 Agent: Our refund policy allows full refunds within 30 days of delivery.
-Items must be unused, in original packaging, and accompanied by your 
-receipt. For damaged items, we offer refunds within 60 days plus free
-replacement shipping.
+🔍 Searching codebase...
 
-   💡 (Based on 4 relevant sources. Type 'sources' to see them.)
+🤖 Agent:
+Error handling in this project follows a consistent pattern across the codebase:
 
-👤 You: What about the warranty?
+1. **In `agent.py`** (lines 45-52): The `chat()` method wraps OpenAI calls in 
+   try-except blocks, catching `OpenAI.APIError` and logging to stderr.
 
-🤖 Agent: All TechStyle products come with a 1-year limited warranty
-covering manufacturing defects, premature wear, and electronic failures.
-You can also purchase an extended 3-year warranty for 15% of the 
-product price within 30 days of purchase.
+2. **In `api.py`** (lines 78-85): FastAPI exception handlers return structured
+   JSON error responses with status codes.
+
+3. **In `database.py`** (lines 23-28): Database operations return `None` or 
+   error dicts rather than raising exceptions.
+
+The project uses defensive programming - functions return error indicators 
+rather than raising exceptions, making error handling explicit at call sites.
+
+──────────────────────────────────
+📁 Sources: agent.py, api.py, database.py
+```
+
+## Evaluation
+
+Run the evaluation suite to measure RAG quality:
+
+```bash
+python main.py --eval
+```
+
+Output:
+```
+🧪 Running evaluation on 5 test cases...
+
+[1/5] Query: What is the main purpose of this codebase?
+   ⏱️  Time: 1234ms
+   📊 Relevance: 85%
+   ✅ Faithfulness: 92%
+
+...
+
+════════════════════════════════════════════════════════════
+📊 EVALUATION SUMMARY
+════════════════════════════════════════════════════════════
+Test cases run: 5
+
+⏱️  LATENCY
+   Avg retrieval time: 156ms
+   Avg generation time: 1089ms
+   Avg total time: 1245ms
+
+📈 QUALITY METRICS
+   Context Relevance: 82%
+   Answer Faithfulness: 89%
+════════════════════════════════════════════════════════════
 ```
 
 ## How It Works
 
-### 1. Document Processing (`document_loader.py`)
+### 1. Code Parsing (`code_loader.py`)
+
+Unlike text documents, code has structure. We parse it semantically:
 
 ```python
-# Load documents from folder
-documents = load_documents("documents/")
-
-# Split into chunks (500 chars, 50 overlap)
-chunks = split_documents(documents)
-
-# Create embeddings and store
-vectorstore = Chroma.from_documents(chunks, embeddings)
+# Python files: Use AST
+import ast
+tree = ast.parse(code)
+for node in ast.walk(tree):
+    if isinstance(node, ast.FunctionDef):
+        # Extract function name, docstring, body
 ```
 
-### 2. Retrieval (`agent.py`)
+### 2. Embeddings
+
+Each code chunk is embedded with rich metadata:
 
 ```python
-# Search for relevant chunks
-results = vectorstore.similarity_search(query, k=4)
+content = f"""
+File: {file_path}
+Type: {chunk_type}  # function, class, imports
+Name: {name}
+Lines: {start}-{end}
 
-# Format as context
-context = format_results(results)
+{code_content}
+"""
+embedding = openai.embed(content)
 ```
 
-### 3. Generation
+### 3. Retrieval
+
+Vector similarity search finds relevant code:
 
 ```python
-prompt = f"""Based on this context:
+results = vectorstore.similarity_search(query, k=5)
+# Returns: [(doc, score), ...]
+```
+
+### 4. Generation
+
+Retrieved code becomes context for the LLM:
+
+```python
+prompt = f"""Based on this code:
 {context}
 
 Answer: {user_question}"""
-
-response = openai.chat.completions.create(
-    model="gpt-4o-mini",
-    messages=[{"role": "user", "content": prompt}]
-)
 ```
 
-## Commands
+## Tech Stack
 
-| Command | Description |
-|---------|-------------|
-| `quit` | Exit the program |
-| `reset` | Clear conversation history |
-| `rebuild` | Reload documents and rebuild vector store |
-| `sources` | Show sources used for last answer |
-
-## Adding Your Own Documents
-
-1. Add files to `documents/` folder
-2. Supported formats: `.txt`, `.pdf`, `.md`
-3. Run `python main.py --rebuild` to reindex
-
-## Cost Estimate
-
-| Operation | Cost |
-|-----------|------|
-| Embedding (per 1000 docs) | ~$0.01 |
-| Query (per question) | ~$0.001 |
-| **Total for demo** | **< $0.10** |
+| Component | Technology |
+|-----------|------------|
+| Code Parsing | Python AST, Regex |
+| Embeddings | OpenAI `text-embedding-ada-002` |
+| Vector DB | ChromaDB |
+| LLM | OpenAI `gpt-4o-mini` |
+| Framework | LangChain |
 
 ## Use Cases
 
-- **Customer Support**: Answer questions from policy documents
-- **Internal Knowledge Base**: Search company wikis and docs
-- **Documentation**: Let users query technical docs naturally
-- **Legal/Compliance**: Search contracts and regulations
+- **Onboarding**: Quickly understand a new codebase
+- **Code Review**: "How does this feature work?"
+- **Documentation**: Generate docs from code
+- **Debugging**: "Where is X handled?"
 
 ## Resume Bullet
 
-> Built RAG-powered knowledge agent using LangChain and ChromaDB for semantic document search, enabling accurate Q&A over enterprise knowledge bases with source attribution and multi-turn conversation support.
+> Built semantic code Q&A agent using RAG with AST-based code parsing, vector search, and LLM-as-judge evaluation framework. Enables natural language queries over any codebase with source attribution and relevance metrics.
+
+## Cost
+
+| Operation | Cost |
+|-----------|------|
+| Embedding 50 files | ~$0.01 |
+| Query (per question) | ~$0.002 |
+| Evaluation (per run) | ~$0.05 |
 
 ## License
 
 MIT
-

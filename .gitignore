@@ -5,9 +5,16 @@ __pycache__/
 *.pyc
 .DS_Store
 
-# Vector store (can be rebuilt)
+# Vector stores (can be rebuilt)
 vectorstore/
+code_vectorstore/
 chroma/
+
+# Cloned repos (can be re-cloned)
+repos/
+
+# Evaluation results
+eval_results.json
 
 # IDE
 .idea/
